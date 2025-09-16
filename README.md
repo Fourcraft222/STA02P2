@@ -1,1 +1,1 @@
-# STA02P2
+Holi somo sta02 (pablito y gaby)
