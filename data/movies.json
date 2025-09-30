@@ -4,6 +4,15 @@
     "name": "Blade Runner",
     "year": 1982,
     "actors": [
+      "a10",
+      "a20"
+    ]
+  },
+  {
+    "id": "m002",
+    "name": "pepito",
+    "year": 131,
+    "actors": [
       "a10"
     ]
   }

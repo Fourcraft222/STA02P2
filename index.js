@@ -33,7 +33,16 @@ app.put('/movies/:id', (req, res) => {
   const movies = read('movies');
   const idx = movies.findIndex(m => m.id === req.params.id);
   if (idx === -1) return res.sendStatus(404);
-  const {name, year, actors} = req.body;
+  let {name, year, actors} = req.body;
+  if (name === undefined){
+    name = movies[idx].name
+  }
+  if (year === undefined){
+    year = movies[idx].year
+  }
+  if (actors === undefined){
+    actors = movies[idx].actors
+  }
   movies[idx] = { ...movies[idx], name, year, actors, id: movies[idx].id };
   write('movies', movies);
   res.json(movies[idx]);
@@ -50,17 +59,13 @@ app.delete('/movies/:id', (req, res) => {
 
 /* ==== ACTORS ==== */
 
-// GET /actors - List all actors
-app.get('/actors', (req, res) => res.json(read('actors')));
-
-
 // POST /actors - Create a new actor
 app.post('/actors', (req, res) => {
   const actors = read('actors');
   const { id, ...rest } = req.body;
   const actorId = id ?? Date.now().toString();   // o uuid()
   const actor = { id: actorId, ...req.body };
-  movies.push(actor);
+  actors.push(actor);
   write('actors', actors);
   res.status(201).json(actor);
 });
@@ -69,8 +74,15 @@ app.post('/actors', (req, res) => {
 app.put('/actors/:id', (req, res) => {
     const actors = read('actors');
     const idx = actors.findIndex(a => a.id === req.params.id);
+    let {name, born} = req.body;
     if (idx === -1) return res.sendStatus(404);
-    actors[idx] = { ...actors[idx], ...req.body };
+    if (name === undefined){
+        name = actors[idx].name
+    }
+    if (born === undefined){
+        born = actors[idx].born
+    }
+    actors[idx] = { ...actors[idx], name, born, id: actors[idx].id };
     write('actors', actors);
     res.json(actors[idx]);
 });
